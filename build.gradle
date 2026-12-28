@@ -1,0 +1,25 @@
+plugins { id 'fabric-loom' version '1.9-SNAPSHOT' }
+version = '1.0.0'
+group = 'dev.nexora'
+base { archivesName = 'nexora-visuals' }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.4'
+    mappings 'net.fabricmc:yarn:1.21.4+build.8:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.119.2+1.21.4'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+
+// Without src/ Gradle still "succeeds" and produces an empty ~1 KB jar. Fail loudly instead.
+def checkSources = tasks.register('checkSources') {
+    doLast {
+        ['src/main/java/dev/nexora/NexoraClient.java',
+         'src/main/java/dev/nexora/gui/ClickGuiScreen.java',
+         'src/main/resources/fabric.mod.json'].each {
+            if (!file(it).exists()) throw new GradleException("Missing file: ${it}. Upload the whole src folder to the repository root.")
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn checkSources }
+tasks.named('processResources') { dependsOn checkSources }

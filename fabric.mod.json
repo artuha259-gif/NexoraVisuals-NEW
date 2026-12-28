@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"nexora","version":"1.0.0","name":"NEXORA VISUALS","environment":"client",
+"entrypoints":{"client":["dev.nexora.NexoraClient"]},
+"depends":{"fabricloader":">=0.16.0","minecraft":"1.21.4","java":">=21","fabric-api":"*"}}
